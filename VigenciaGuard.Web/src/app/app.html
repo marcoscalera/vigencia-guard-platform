@@ -1,0 +1,53 @@
+<div class="page-wrapper" [class.dark-mode]="isDarkMode">
+  
+  <nav class="navbar">
+    <div class="brand">
+      <div class="brand-icon">🛡️</div>
+      VigênciaGuard
+    </div>
+
+    <div class="nav-actions">
+      <div class="toggle-switch" (click)="toggleTheme()">
+        <div class="toggle-knob"></div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="main-content">
+    <div class="card">
+      
+      <div class="header-text">
+        <h2>Validar Documento</h2>
+        <p>Sistema de verificação de vigência</p>
+      </div>
+
+      <div class="form-body">
+        <div class="input-block">
+          <label>Nome do Documento</label>
+          <input type="text" [(ngModel)]="licenca.nome" placeholder="Ex: Licença de Operação">
+        </div>
+
+        <div class="input-block">
+          <label>Vencimento</label>
+          <input type="date" [(ngModel)]="licenca.dataVencimento">
+        </div>
+
+        <button class="btn-main" 
+                (click)="validarLicenca()" 
+                [disabled]="!licenca.nome || !licenca.dataVencimento">
+          Consultar Vigência
+        </button>
+
+        <div *ngIf="mensagem" class="status-msg" [ngClass]="status">
+          {{ mensagem }}
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    © 2026 Módulo de Pré-Produção
+  </footer>
+
+</div>
